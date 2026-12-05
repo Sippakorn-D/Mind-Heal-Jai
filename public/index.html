@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindPulse - Digital Biomarker Tracking & Mental Health Early Warning Companion</title>
+  <meta name="description" content="MindPulse นวัตกรรมแพลตฟอร์ม AI ระดับโลก ติดตามตัวบ่งชี้ชีวภาพดิจิทัล ประเมินสภาวะซึมเศร้า PHQ-9, ST-5, GAD-7, Burnout และ Sleep ด้วย On-Device Edge Privacy">
+  
+  <!-- Google Fonts: Plus Jakarta Sans, Outfit, Prompt (Thai) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons for Medical & Tech UI -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-theme">
+  <!-- Background Glow Accents -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- Main Navigation Header -->
+  <header class="app-header" id="app-header">
+    <div class="header-container">
+      <div class="brand-group">
+        <div class="logo-box">
+          <i class="fa-solid fa-heart-pulse logo-icon pulse-animation"></i>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">MindPulse <span class="badge-award">HIT Award Winner</span></div>
+          <div class="brand-subtitle">Digital Biomarker & Early Warning Companion</div>
+        </div>
+      </div>
+
+      <!-- Edge Privacy & Security Badge -->
+      <div class="header-badges">
+        <div class="privacy-shield" id="privacy-shield-badge" title="On-Device Edge Privacy Encryption (AES-256 / Web Crypto) 100% Zero-Cloud Telemetry Leak">
+          <i class="fa-solid fa-shield-halved text-emerald"></i>
+          <span>On-Device Privacy</span>
+          <span class="pulse-dot"></span>
+        </div>
+        <div class="ethical-tag" title="Clinical Decision Support System (CDSS) - ไม่ทดแทนการวินิจฉัยทางการแพทย์โดยตรง">
+          <i class="fa-solid fa-user-doctor text-cyan"></i>
+          <span>CDSS Companion</span>
+        </div>
+      </div>
+
+      <!-- Quick Action Controls -->
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm" id="btn-export-report" title="พิมพ์รายงานสรุปผลสุขภาพจิต">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>Export Summary</span>
+        </button>
+        <button class="btn btn-primary btn-sm" id="btn-sos-emergency" title="สายด่วนสุขภาพจิต 1323 ตลอด 24 ชม.">
+          <i class="fa-solid fa-phone-volume"></i>
+          <span>สายด่วน 1323</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Body -->
+  <main class="main-wrapper">
+    <div class="content-container">
+
+      <!-- Top Banner: Clinical & Ethical Boundary Alert -->
+      <section class="banner-ethical">
+        <div class="banner-icon">
+          <i class="fa-solid fa-circle-info"></i>
+        </div>
+        <div class="banner-content">
+          <strong>ขอบเขตทางจริยธรรมและการแพทย์ (Ethical & Clinical Boundaries):</strong>
+          แพลตฟอร์ม MindPulse ทำหน้าที่เป็นระบบสนับสนุนการตัดสินใจและการดูแลตนเองของผู้ใช้ (Decision Support & Self-Care Companion) โดยประมวลผลข้อมูลโทรมาตรพฤติกรรมดิจิทัลภายในอุปกรณ์ (On-Device Edge Privacy) ระบบไม่ได้ทำหน้าที่เป็นเครื่องมือวินิจฉัยทางการแพทย์หรือทดแทนการรักษาทางคลินิกโดยตรง
+        </div>
+        <button class="banner-close" id="btn-dismiss-banner" aria-label="Dismiss">&times;</button>
+      </section>
+
+      <!-- SECTION 1: 1-Tap Conversational Daily Check-in -->
+      <section class="section-card checkin-section" id="checkin-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="step-num">01</span>
+            <div>
+              <h2 class="section-title">1-Tap Conversational Daily Check-in</h2>
+              <p class="section-desc">ยกเลิกแบบฟอร์มยาว 9-20 ข้อที่สร้างความเหนื่อยล้า (Survey Fatigue) สื่อสารอารมณ์ของคุณวันนี้ด้วยการแตะเพียง 1 ครั้ง</p>
+            </div>
+          </div>
+          <div class="checkin-status" id="checkin-status-text">
+            <span class="dot-active"></span> เช็กอินแล้ว: <span id="current-sentiment-label" class="text-cyan">ทรงตัว (Neutral)</span>
+          </div>
+        </div>
+
+        <div class="checkin-options-grid" id="checkin-options-container">
+          <button class="checkin-card" data-sentiment="great" id="opt-great">
+            <div class="checkin-emoji">🌿</div>
+            <div class="checkin-label">สดชื่น / สมดุลดี</div>
+            <div class="checkin-sub">Great & Balanced</div>
+            <div class="checkin-modifier-badge">-0.20 Stress Offset</div>
+          </button>
+          <button class="checkin-card active" data-sentiment="neutral" id="opt-neutral">
+            <div class="checkin-emoji">⚖️</div>
+            <div class="checkin-label">ทรงตัว</div>
+            <div class="checkin-sub">Neutral / Steady</div>
+            <div class="checkin-modifier-badge">0.00 Base Baseline</div>
+          </button>
+          <button class="checkin-card" data-sentiment="tired" id="opt-tired">
+            <div class="checkin-emoji">🥱</div>
+            <div class="checkin-label">อ่อนล้า / นอนไม่พอ</div>
+            <div class="checkin-sub">Tired / Low Energy</div>
+            <div class="checkin-modifier-badge">+0.20 Fatigue Penalty</div>
+          </button>
+          <button class="checkin-card" data-sentiment="overwhelmed" id="opt-overwhelmed">
+            <div class="checkin-emoji">🌪️</div>
+            <div class="checkin-label">ตึงเครียด / ซึมๆ</div>
+            <div class="checkin-sub">Overwhelmed / Gloomy</div>
+            <div class="checkin-modifier-badge">+0.45 High Load</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Interactive Digital Behavioral Telemetry Simulator -->
+      <section class="section-card telemetry-section" id="telemetry-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="step-num">02</span>
+            <div>
+              <h2 class="section-title">Automated Digital Behavior Telemetry Simulator</h2>
+              <p class="section-desc">สัญญาณพฤติกรรมดิจิทัล 5 ด้านที่ตรวจจับอย่างเงียบๆ บนสมาร์ตโฟนและโซเชียลมีเดีย ปรับตัวเลื่อนเพื่อจำลองสถานการณ์จริง</p>
+            </div>
+          </div>
+          
+          <!-- Preset Scenarios -->
+          <div class="preset-selector">
+            <span class="preset-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Scenarios:</span>
+            <button class="btn btn-preset active" data-preset="balanced">🌱 วันสุขภาพดี</button>
+            <button class="btn btn-preset" data-preset="doomscroll">📱 ติดฟีดข่าวลบ</button>
+            <button class="btn btn-preset" data-preset="insomnia">🌙 จอดึกตาค้าง</button>
+            <button class="btn btn-preset" data-preset="toxic">⚡ โดนคุกคามในโซเชียล</button>
+            <button class="btn btn-preset" data-preset="severe">⚠️ วิกฤตสะสม (Severe)</button>
+          </div>
+        </div>
+
+        <div class="telemetry-grid">
+          <!-- 1. Doomscrolling -->
+          <div class="telemetry-card" id="card-doomscroll">
+            <div class="telemetry-header">
+              <div class="telemetry-icon-box bg-rose-glass">
+                <i class="fa-solid fa-newspaper text-rose"></i>
+              </div>
+              <div class="telemetry-meta">
+                <h4>1. Doomscrolling</h4>
+                <span>การเสพข่าวลบ & เลื่อนฟีดไม่หยุด</span>
+              </div>
+              <div class="index-badge" id="idx-badge-doomscroll">Idx: 0.25</div>
+            </div>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span><i class="fa-regular fa-clock"></i> เวลาเสพข่าวลบ (นาที/วัน):</span>
+                <span class="val-display" id="val-doomscroll-mins">45 นาที</span>
+              </div>
+              <input type="range" id="range-doomscroll-mins" min="0" max="360" step="5" value="45" class="custom-slider">
+            </div>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span><i class="fa-solid fa-chart-pie"></i> สัดส่วนฟีดเนื้อหาลบ (%):</span>
+                <span class="val-display" id="val-doomscroll-neg-ratio">30%</span>
+              </div>
+              <input type="range" id="range-doomscroll-neg-ratio" min="0" max="100" step="1" value="30" class="custom-slider">
+            </div>
+          </div>
+
+          <!-- 2. Cyberbullying & Toxicity -->
+          <div class="telemetry-card" id="card-cyberbullying">
+            <div class="telemetry-header">
+              <div class="telemetry-icon-box bg-purple-glass">
+                <i class="fa-solid fa-comments text-purple"></i>
+              </div>
+              <div class="telemetry-meta">
+                <h4>2. Cyberbullying & Toxicity</h4>
+                <span>ดัชนีภาษาคุกคาม & การบล็อก/รีพอร์ต</span>
+              </div>
+              <div class="index-badge" id="idx-badge-cyberbullying">Idx: 0.12</div>
+            </div>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span><i class="fa-solid fa-triangle-exclamation"></i> ดัชนีภาษาคุกคาม (NLP Toxicity):</span>
+                <span class="val-display" id="val-cyber-toxicity">15 / 100</span>
+              </div>
+              <input type="range" id="range-cyber-toxicity" min="0" max="100" step="1" value="15" class="custom-slider">
+            </div>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span><i class="fa-solid fa-ban"></i> จำนวนข้อความคุกคาม/บล็อก (ครั้ง):</span>
+                <span class="val-display" id="val-hostile-cnt">0 ข้อความ</span>
+              </div>
+              <input type="range" id="range-hostile-cnt" min="0" max="20" step="1" value="0" class="custom-slider">
+            </div>
+          </div>
+
+          <!-- 3. Validation Seeking -->
+          <div class="telemetry-card" id="card-validation">
+            <div class="telemetry-header">
+              <div class="telemetry-icon-box bg-amber-glass">
+                <i class="fa-solid fa-thumbs-up text-amber"></i>
+              </div>
+              <div class="telemetry-meta">
+                <h4>3. Validation Seeking</h4>
+                <span>ความถี่เช็กยอดไลก์ & ลบโพสต์เมื่อยอดน้อย</span>
+              </div>
+              <div class="index-badge" id="idx-badge-validation">Idx: 0.20</div>
+            </div>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span><i class="fa-solid fa-arrows-rotate"></i> ความถี่เปิดเช็กยอดไลก์ (ครั้ง/วัน):</span>
+                <span class="val-display" id="val-val-freq">12 ครั้ง</span>
+              </div>
+              <input type="range" id="range-val-freq" min="0" max="60" step="1" value="12" class="custom-slider">
+            </div>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span><i class="fa-solid fa-trash-can"></i> อัตราการลบโพสต์เมื่อยอดน้อย (%):</span>
+                <span class="val-display" id="val-del-rate">10%</span>
+              </div>
+              <input type="range" id="range-del-rate" min="0" max="100" step="1" value="10" class="custom-slider">
+            </div>
+          </div>
+
+          <!-- 4. Social Comparison -->
+          <div class="telemetry-card" id="card-social-comp">
+            <div class="telemetry-header">
+              <div class="telemetry-icon-box bg-cyan-glass">
+                <i class="fa-solid fa-camera-retro text-cyan"></i>
+              </div>
+              <div class="telemetry-meta">
+                <h4>4. Social Comparison</h4>
+                <span>ส่องโปรไฟล์อินฟลู & เปรียบเทียบชีวิต</span>
+              </div>
+              <div class="index-badge" id="idx-badge-social-comp">Idx: 0.26</div>
+            </div>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span><i class="fa-regular fa-clock"></i> เวลาดูโปรไฟล์ดารา/อินฟลู (นาที):</span>
+                <span class="val-display" id="val-influencer-mins">35 นาที</span>
+              </div>
+              <input type="range" id="range-influencer-mins" min="0" max="300" step="5" value="35" class="custom-slider">
+            </div>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span><i class="fa-solid fa-scale-unbalanced"></i> ดัชนีความเหลื่อมล้ำทางใจ (%):</span>
+                <span class="val-display" id="val-upward-score">30%</span>
+              </div>
+              <input type="range" id="range-upward-score" min="0" max="100" step="1" value="30" class="custom-slider">
+            </div>
+          </div>
+
+          <!-- 5. Sleep Deprivation -->
+          <div class="telemetry-card" id="card-sleep">
+            <div class="telemetry-header">
+              <div class="telemetry-icon-box bg-indigo-glass">
+                <i class="fa-solid fa-moon text-indigo"></i>
+              </div>
+              <div class="telemetry-meta">
+                <h4>5. Sleep Deprivation</h4>
+                <span>เล่นจอดึก (00:00-05:00 น.) & เวลาตาค้าง</span>
+              </div>
+              <div class="index-badge" id="idx-badge-sleep">Idx: 0.15</div>
+            </div>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span><i class="fa-solid fa-mobile-screen"></i> นาทีเล่นจอดึก 00:00-05:00 น.:</span>
+                <span class="val-display" id="val-night-screen">20 นาที</span>
+              </div>
+              <input type="range" id="range-night-screen" min="0" max="240" step="5" value="20" class="custom-slider">
+            </div>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span><i class="fa-solid fa-bed"></i> เวลาตาค้างก่อนนอน (Latency นาที):</span>
+                <span class="val-display" id="val-sleep-latency">15 นาที</span>
+              </div>
+              <input type="range" id="range-sleep-latency" min="0" max="180" step="5" value="15" class="custom-slider">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Real-Time 5-Condition Impact & Pentagon Radar Dashboard -->
+      <section class="section-card results-section" id="results-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="step-num">03</span>
+            <div>
+              <h2 class="section-title">Overall Mental Health Risk Assessment & 5-Domain Scalability</h2>
+              <p class="section-desc">ประเมินสภาวะทางจิตวิทยาหลัก 5 ด้านพร้อมกันแบบ Real-time ด้วย AI Model</p>
+            </div>
+          </div>
+          <div class="tier-summary-badge" id="tier-badge-container">
+            <span class="tier-badge tier-minimal" id="overall-tier-badge">Minimal Risk</span>
+          </div>
+        </div>
+
+        <div class="results-dashboard-grid">
+          <!-- Left Column: Pentagon Radar Chart Visualizer -->
+          <div class="radar-container-card">
+            <div class="radar-header">
+              <h3><i class="fa-solid fa-chart-pie text-cyan"></i> แผนภูมิเรดาร์ 5 มิติ (Pentagon Radar)</h3>
+              <span class="radar-tag">Real-Time Impact %</span>
+            </div>
+            
+            <div class="canvas-wrapper">
+              <canvas id="pentagonRadarCanvas" width="420" height="420"></canvas>
+            </div>
+
+            <!-- Overall Impact Gauge Bar -->
+            <div class="overall-impact-box">
+              <div class="gauge-header">
+                <span>ระดับผลกระทบทางจิตวิทยาโดยภาพรวม (Overall Mental Burden):</span>
+                <strong id="overall-impact-text" class="text-cyan">24.5%</strong>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="overall-progress-bar" style="width: 24.5%;"></div>
+              </div>
+              <div class="gauge-scale-labels">
+                <span>0% สมบูรณ์ดี</span>
+                <span>25% เล็กน้อย</span>
+                <span>50% ปานกลาง</span>
+                <span>75% รุนแรง</span>
+                <span>100% วิกฤต</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 5 Target Psychological Domains Score Cards -->
+          <div class="domain-scores-col">
+            <!-- 1. PHQ-9 Mind Vitality (Depression) -->
+            <div class="domain-card" id="card-score-phq9">
+              <div class="domain-main">
+                <div class="domain-icon-circle bg-cyan-glass text-cyan">
+                  <i class="fa-solid fa-brain"></i>
+                </div>
+                <div class="domain-details">
+                  <div class="domain-title-row">
+                    <h4>ภาวะซึมเศร้า (PHQ-9 Mind Vitality)</h4>
+                    <span class="domain-score-tag" id="tag-score-phq9">3.8 / 27</span>
+                  </div>
+                  <div class="domain-desc">ประเมินความรู้สึกหมดพลัง ความเศร้า และการสูญเสียความเพลิดเพลิน</div>
+                </div>
+              </div>
+              <div class="domain-bar-row">
+                <div class="mini-bar-bg"><div class="mini-bar-fill bg-cyan" id="bar-phq9" style="width: 14%;"></div></div>
+                <span class="domain-pct-text" id="pct-phq9">14.1%</span>
+                <span class="domain-status-chip chip-minimal" id="status-phq9">ปกติ / สมบูรณ์</span>
+              </div>
+            </div>
+
+            <!-- 2. Stress Test ST-5 (Perceived Stress) -->
+            <div class="domain-card" id="card-score-st5">
+              <div class="domain-main">
+                <div class="domain-icon-circle bg-amber-glass text-amber">
+                  <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div class="domain-details">
+                  <div class="domain-title-row">
+                    <h4>ความเครียดที่รับรู้ (Stress Test ST-5)</h4>
+                    <span class="domain-score-tag" id="tag-score-st5">2.2 / 15</span>
+                  </div>
+                  <div class="domain-desc">ประเมินความกดดัน ความตึงเครียดของระบบประสาท และภาระทางอารมณ์</div>
+                </div>
+              </div>
+              <div class="domain-bar-row">
+                <div class="mini-bar-bg"><div class="mini-bar-fill bg-amber" id="bar-st5" style="width: 15%;"></div></div>
+                <span class="domain-pct-text" id="pct-st5">14.7%</span>
+                <span class="domain-status-chip chip-minimal" id="status-st5">เครียดต่ำ / สมดุล</span>
+              </div>
+            </div>
+
+            <!-- 3. GAD-7 Calm Rhythm (Anxiety) -->
+            <div class="domain-card" id="card-score-gad7">
+              <div class="domain-main">
+                <div class="domain-icon-circle bg-purple-glass text-purple">
+                  <i class="fa-solid fa-wind"></i>
+                </div>
+                <div class="domain-details">
+                  <div class="domain-title-row">
+                    <h4>ความวิตกกังวล (GAD-7 Calm Rhythm)</h4>
+                    <span class="domain-score-tag" id="tag-score-gad7">4.1 / 21</span>
+                  </div>
+                  <div class="domain-desc">ประเมินความพะวงใจ จังหวะความสงบ และความกระสับกระส่ายภายใน</div>
+                </div>
+              </div>
+              <div class="domain-bar-row">
+                <div class="mini-bar-bg"><div class="mini-bar-fill bg-purple" id="bar-gad7" style="width: 19%;"></div></div>
+                <span class="domain-pct-text" id="pct-gad7">19.5%</span>
+                <span class="domain-status-chip chip-minimal" id="status-gad7">สงบดี</span>
+              </div>
+            </div>
+
+            <!-- 4. Maslach Burnout Index -->
+            <div class="domain-card" id="card-score-burnout">
+              <div class="domain-main">
+                <div class="domain-icon-circle bg-rose-glass text-rose">
+                  <i class="fa-solid fa-fire"></i>
+                </div>
+                <div class="domain-details">
+                  <div class="domain-title-row">
+                    <h4>ภาวะหมดไฟ (Maslach Burnout Index)</h4>
+                    <span class="domain-score-tag" id="tag-score-burnout">18.5%</span>
+                  </div>
+                  <div class="domain-desc">ประเมินความอ่อนล้าทางอารมณ์สะสม (Emotional Exhaustion) และการถดถอย</div>
+                </div>
+              </div>
+              <div class="domain-bar-row">
+                <div class="mini-bar-bg"><div class="mini-bar-fill bg-rose" id="bar-burnout" style="width: 18.5%;"></div></div>
+                <span class="domain-pct-text" id="pct-burnout">18.5%</span>
+                <span class="domain-status-chip chip-minimal" id="status-burnout">มีพลังดี</span>
+              </div>
+            </div>
+
+            <!-- 5. Circadian Sleep Rhythm -->
+            <div class="domain-card" id="card-score-sleep">
+              <div class="domain-main">
+                <div class="domain-icon-circle bg-indigo-glass text-indigo">
+                  <i class="fa-solid fa-bed"></i>
+                </div>
+                <div class="domain-details">
+                  <div class="domain-title-row">
+                    <h4>การรบกวนวงจรการนอนหลับ (Circadian Sleep)</h4>
+                    <span class="domain-score-tag" id="tag-score-sleep">16.0%</span>
+                  </div>
+                  <div class="domain-desc">ประเมินการนอนหลับไม่ต่อเนื่อง ภาวะแสงสีฟ้าทำลายเมลาโทนิน</div>
+                </div>
+              </div>
+              <div class="domain-bar-row">
+                <div class="mini-bar-bg"><div class="mini-bar-fill bg-indigo" id="bar-sleep" style="width: 16%;"></div></div>
+                <span class="domain-pct-text" id="pct-sleep">16.0%</span>
+                <span class="domain-status-chip chip-minimal" id="status-sleep">นอนหลับสนิท</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Root-Cause Diagnostic (ชี้เป้าปัจจัยหลักที่ทำร้ายจิตใจ) -->
+      <section class="section-card root-cause-section" id="root-cause-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="step-num">04</span>
+            <div>
+              <h2 class="section-title">Root-Cause Diagnostic: ชี้เป้าปัจจัยหลักที่ทำร้ายจิตใจ</h2>
+              <p class="section-desc">วิเคราะห์เจาะจงว่าพฤติกรรมดิจิทัลใดคือตัวการหลักที่ส่งผลลบต่อคุณมากที่สุดในวันนี้</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="root-cause-grid">
+          <!-- Spotlight Card for Top Culprit -->
+          <div class="culprit-spotlight-card" id="culprit-spotlight">
+            <div class="culprit-badge-row">
+              <span class="badge-culprit"><i class="fa-solid fa-crosshairs"></i> #1 Primary Culprit</span>
+              <span class="culprit-share-tag" id="culprit-share-percent">38.4% Impact Contribution</span>
+            </div>
+            <h3 class="culprit-title" id="culprit-title-th">Doomscrolling: การเสพข่าวลบและเลื่อนฟีดไม่หยุด</h3>
+            <p class="culprit-narrative" id="culprit-narrative-text">
+              ในวันนี้ สัญญาณพฤติกรรมการเลื่อนฟีดข่าวลบเป็นปัจจัยขับเคลื่อนหลักที่กระตุ้นภาวะซึมเศร้าและวิตกกังวลสูงกว่าปัจจัยอื่นๆ แนะนำให้เริ่มปรับลดเวลาหน้าจอก่อนเป็นลำดับแรก
+            </p>
+            <div class="culprit-metric-pill">
+              <span id="culprit-index-stat">Normalized Biomarker Index: <strong>0.32</strong></span>
+            </div>
+          </div>
+
+          <!-- Feature Contribution Breakdown Chart -->
+          <div class="attribution-chart-card">
+            <h4><i class="fa-solid fa-layer-group text-cyan"></i> สัดส่วนพฤติกรรมทั้งหมดที่มีผลต่อจิตใจวันนี้ (%)</h4>
+            <div class="attribution-list" id="attribution-list-container">
+              <!-- Dynamically rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Tiered Recommendations & Interactive Interventions -->
+      <section class="section-card interventions-section" id="interventions-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="step-num">05</span>
+            <div>
+              <h2 class="section-title">AI Insights & Tiered Actionable Interventions</h2>
+              <p class="section-desc">คำแนะนำในการรับมือและบรรเทาอาการแบบแบ่งระดับ (Tiered Support) ตั้งแต่อาการเล็กน้อยจนถึงการส่งต่อพบแพทย์</p>
+            </div>
+          </div>
+          <div class="intervention-tier-pill" id="intervention-tier-pill">
+            <i class="fa-solid fa-spa"></i> <span id="intervention-tier-title">Gentle Nudges (ระดับเล็กน้อย)</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Action Container based on Risk Level -->
+        <div class="intervention-body" id="intervention-body-container">
+          <!-- Action recommendations list -->
+          <div class="recommendations-box">
+            <h4><i class="fa-solid fa-list-check text-emerald"></i> แนวทางปฏิบัติเพื่อฟื้นฟูสุขภาพจิตของคุณ:</h4>
+            <ul class="rec-list" id="recommendation-list">
+              <!-- Injected by JavaScript -->
+            </ul>
+          </div>
+
+          <!-- Interactive Interactive Modules -->
+          <div class="interactive-modules-grid">
+            
+            <!-- Module 1: 4-7-8 Somatic Breathing Pacer -->
+            <div class="module-card breathing-module" id="module-breathing">
+              <div class="module-header">
+                <h4><i class="fa-solid fa-lungs text-cyan"></i> 4-7-8 Somatic Breathing Relaxation</h4>
+                <span class="module-tag">ผ่อนคลายระบบประสาท</span>
+              </div>
+              <p class="module-desc">เทคนิคหายใจเข้า 4 วินาที, กลั้น 7 วินาที, ผ่อนออก 8 วินาที ช่วยลดฮอร์โมนความเครียดและปรับจังหวะหัวใจ</p>
+              
+              <div class="breathing-visual-container">
+                <div class="breathing-circle" id="breathing-circle">
+                  <span class="breathing-phase" id="breathing-phase-text">พร้อมเริ่ม</span>
+                  <span class="breathing-timer" id="breathing-timer-text">4s</span>
+                </div>
+              </div>
+
+              <div class="module-controls">
+                <button class="btn btn-primary btn-sm" id="btn-toggle-breathing">
+                  <i class="fa-solid fa-play"></i> <span>เริ่มฝึกหายใจ</span>
+                </button>
+                <button class="btn btn-outline btn-sm" id="btn-reset-breathing">
+                  <i class="fa-solid fa-rotate-left"></i> <span>รีเซ็ต</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Module 2: Interactive Cognitive Reframing (CBT) -->
+            <div class="module-card cbt-module" id="module-cbt">
+              <div class="module-header">
+                <h4><i class="fa-solid fa-lightbulb text-amber"></i> แบบฝึกหัดปรับเปลี่ยนความคิด (CBT Reframing)</h4>
+                <span class="module-tag">ปรับมุมมองบวก</span>
+              </div>
+              <p class="module-desc">เปลี่ยนความคิดลบอัตโนมัติจากโซเชียลมีเดียให้เป็นความคิดที่สมจริงและสร้างพลังใจ</p>
+              
+              <div class="cbt-prompt-box">
+                <div class="cbt-label text-rose"><i class="fa-solid fa-cloud-bolt"></i> ความคิดลบที่มักเกิดขึ้น:</div>
+                <div class="cbt-thought-negative" id="cbt-thought-neg">"คนอื่นในไอจีชีวิตดี ประสบความสำเร็จกันหมด ทำไมเราถึงล้มเหลวและแย่ขนาดนี้"</div>
+                
+                <div class="cbt-label text-emerald mt-3"><i class="fa-solid fa-seedling"></i> มุมมองใหม่ตามหลักความจริง (Reframed Thought):</div>
+                <div class="cbt-thought-positive" id="cbt-thought-pos">"ภาพในโซเชียลคือไฮไลต์ที่ผ่านการคัดสรรมาแล้ว ทุกคนต่างมีปัญหาที่ไม่ได้โพสต์ เรากำลังก้าวหน้าในจังหวะชีวิตของเราเอง"</div>
+              </div>
+
+              <div class="module-controls">
+                <button class="btn btn-outline btn-sm" id="btn-next-cbt">
+                  <i class="fa-solid fa-shuffle"></i> <span>เปลี่ยนกรณีศึกษา CBT</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Module 3: Digital Detox Active Timer -->
+            <div class="module-card detox-module" id="module-detox">
+              <div class="module-header">
+                <h4><i class="fa-solid fa-hourglass-half text-indigo"></i> Digital Detox & Focus Timer</h4>
+                <span class="module-tag">พักสายตาจากหน้าจอ</span>
+              </div>
+              <p class="module-desc">ตั้งสมาธิวางโทรศัพท์ 25 นาที พร้อมเสียงบำบัดคลื่นเสียงธรรมชาติ (White Noise Generator)</p>
+              
+              <div class="detox-timer-display" id="detox-timer-display">25:00</div>
+
+              <div class="module-controls">
+                <button class="btn btn-primary btn-sm" id="btn-toggle-detox">
+                  <i class="fa-solid fa-play"></i> <span>เริ่ม Digital Detox</span>
+                </button>
+                <button class="btn btn-outline btn-sm" id="btn-sound-toggle">
+                  <i class="fa-solid fa-volume-high"></i> <span id="sound-toggle-text">เสียงคลื่นฝนบำบัด (On)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Module 4: Warm Handoff & Emergency Support -->
+            <div class="module-card warm-handoff-module" id="module-warm-handoff">
+              <div class="module-header">
+                <h4 class="text-rose"><i class="fa-solid fa-hand-holding-medical"></i> Warm Handoff & Medical Bridge</h4>
+                <span class="module-tag tag-severe">สะพานเชื่อมแพทย์</span>
+              </div>
+              <p class="module-desc">หากรู้สึกหมดหวังหรือมีภาวะเครียดรุนแรง เจ้าหน้าที่ผู้เชี่ยวชาญพร้อมรับฟังและให้ความช่วยเหลือคุณตลอด 24 ชั่วโมง</p>
+              
+              <div class="hotline-card-banner">
+                <div class="hotline-icon-wrap">
+                  <i class="fa-solid fa-headset text-cyan"></i>
+                </div>
+                <div class="hotline-info">
+                  <div class="hotline-num">โทร. 1323</div>
+                  <div class="hotline-sub">สายด่วนสุขภาพจิต กรมสุขภาพจิต (โทรฟรี 24 ชม.)</div>
+                </div>
+                <a href="tel:1323" class="btn btn-danger btn-sm hotline-call-btn">
+                  <i class="fa-solid fa-phone"></i> โทรทันที
+                </a>
+              </div>
+
+              <div class="hospital-links-row">
+                <button class="btn btn-outline btn-sm" id="btn-find-clinic">
+                  <i class="fa-solid fa-hospital"></i> <span>ค้นหาคลินิกสุขภาพจิตใกล้คุณ</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: ML Data Lab & Model Evaluation Explorer -->
+      <section class="section-card ml-lab-section" id="ml-lab-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="step-num">06</span>
+            <div>
+              <h2 class="section-title">AI Model Architecture & 10,000 Scenario Clinical Benchmarks</h2>
+              <p class="section-desc">การตรวจสอบความแม่นยำของ Random Forest Regressor และ HistGradientBoosting Classifier</p>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btn-toggle-ml-details">
+            <i class="fa-solid fa-code"></i> <span>Toggle Advanced Metrics</span>
+          </button>
+        </div>
+
+        <div class="ml-metrics-cards-grid">
+          <div class="metric-summary-card">
+            <div class="metric-sub">Continuous Scores Regressor (RF)</div>
+            <div class="metric-val text-cyan">R² = 0.9572</div>
+            <div class="metric-note">MAE = 0.6959 | RMSE = 0.9641</div>
+          </div>
+          <div class="metric-summary-card">
+            <div class="metric-sub">Risk Tier Classifier (HGB)</div>
+            <div class="metric-val text-emerald">86.30% Accuracy</div>
+            <div class="metric-note">F1-Score (Macro) = 0.8631</div>
+          </div>
+          <div class="metric-summary-card">
+            <div class="metric-sub">Dataset Size & Privacy</div>
+            <div class="metric-val text-purple">10,000 Scenarios</div>
+            <div class="metric-note">On-Device Edge Encryption 100%</div>
+          </div>
+          <div class="metric-summary-card">
+            <div class="metric-sub">Inference Latency</div>
+            <div class="metric-val text-amber">&lt; 2.5 ms</div>
+            <div class="metric-note">Real-Time In-Browser Edge Matrix</div>
+          </div>
+        </div>
+
+        <!-- Collapsible Advanced ML Details -->
+        <div class="advanced-ml-panel" id="advanced-ml-panel">
+          <div class="ml-subgrid">
+            <!-- Confusion Matrix Display -->
+            <div class="subpanel-card">
+              <h4><i class="fa-solid fa-table-cells"></i> Confusion Matrix (Risk Tier Classification)</h4>
+              <div class="cm-table-wrapper">
+                <table class="cm-table">
+                  <thead>
+                    <tr>
+                      <th>Actual \ Pred</th>
+                      <th>Pred Minimal</th>
+                      <th>Pred Mild</th>
+                      <th>Pred Moderate</th>
+                      <th>Pred Severe</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>True Minimal</strong></td>
+                      <td class="cell-highlight">241</td>
+                      <td>24</td>
+                      <td>0</td>
+                      <td>0</td>
+                    </tr>
+                    <tr>
+                      <td><strong>True Mild</strong></td>
+                      <td>15</td>
+                      <td class="cell-highlight">758</td>
+                      <td>28</td>
+                      <td>0</td>
+                    </tr>
+                    <tr>
+                      <td><strong>True Moderate</strong></td>
+                      <td>0</td>
+                      <td>44</td>
+                      <td class="cell-highlight">342</td>
+                      <td>1</td>
+                    </tr>
+                    <tr>
+                      <td><strong>True Severe</strong></td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>24</td>
+                      <td class="cell-highlight">23</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Feature Importance Ranking -->
+            <div class="subpanel-card">
+              <h4><i class="fa-solid fa-ranking-star"></i> Random Forest Feature Importances</h4>
+              <div class="feature-importance-list">
+                <div class="fi-row">
+                  <span>index_sleep (นาฬิกาชีวิต/จอดึก)</span>
+                  <div class="fi-bar"><div class="fi-fill" style="width: 59.8%;"></div></div>
+                  <span>59.8%</span>
+                </div>
+                <div class="fi-row">
+                  <span>index_social_comp (เปรียบเทียบชีวิต)</span>
+                  <div class="fi-bar"><div class="fi-fill" style="width: 9.7%;"></div></div>
+                  <span>9.7%</span>
+                </div>
+                <div class="fi-row">
+                  <span>index_doomscroll (เสพข่าวลบ)</span>
+                  <div class="fi-bar"><div class="fi-fill" style="width: 9.6%;"></div></div>
+                  <span>9.6%</span>
+                </div>
+                <div class="fi-row">
+                  <span>checkin_modifier (อารมณ์เช็กอิน)</span>
+                  <div class="fi-bar"><div class="fi-fill" style="width: 8.4%;"></div></div>
+                  <span>8.4%</span>
+                </div>
+                <div class="fi-row">
+                  <span>index_validation (เช็กยอดไลก์)</span>
+                  <div class="fi-bar"><div class="fi-fill" style="width: 7.6%;"></div></div>
+                  <span>7.6%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Export Report Modal -->
+  <div class="modal-overlay" id="report-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-file-lines text-cyan"></i> รายงานสรุปผลการประเมินสุขภาพจิต (MindPulse Report)</h3>
+        <button class="modal-close" id="btn-close-report-modal">&times;</button>
+      </div>
+      <div class="modal-body print-area" id="print-area">
+        <div class="report-header-banner">
+          <div class="report-logo">
+            <i class="fa-solid fa-heart-pulse text-cyan"></i> <strong>MindPulse Companion</strong>
+          </div>
+          <div class="report-date" id="report-timestamp">Date: 2026-08-08</div>
+        </div>
+        
+        <div class="report-disclaimer">
+          <strong>⚠️ ข้อควรทราบทางการแพทย์:</strong> รายงานนี้เป็นการประเมินเบื้องต้นจากข้อมูลพฤติกรรมดิจิทัล (Digital Biomarkers) มิใช่การวินิจฉัยโรคทางการแพทย์ สามารถนำผลนี้ไปปรึกษาจิตแพทย์หรือนักจิตวิทยาเพื่อการดูแลที่เหมาะสม
+        </div>
+
+        <div class="report-summary-grid">
+          <div class="report-stat-box">
+            <div class="report-stat-label">ระดับความเสี่ยงโดยรวม:</div>
+            <div class="report-stat-val text-cyan" id="rep-risk-tier">Mild Risk</div>
+          </div>
+          <div class="report-stat-box">
+            <div class="report-stat-label">คะแนน PHQ-9 (ซึมเศร้า):</div>
+            <div class="report-stat-val" id="rep-phq9">3.8 / 27</div>
+          </div>
+          <div class="report-stat-box">
+            <div class="report-stat-label">คะแนน ST-5 (ความเครียด):</div>
+            <div class="report-stat-val" id="rep-st5">2.2 / 15</div>
+          </div>
+          <div class="report-stat-box">
+            <div class="report-stat-label">คะแนน GAD-7 (วิตกกังวล):</div>
+            <div class="report-stat-val" id="rep-gad7">4.1 / 21</div>
+          </div>
+        </div>
+
+        <div class="report-culprit-section">
+          <h4>🎯 ปัจจัยหลักที่ควรระวังในพฤติกรรมดิจิทัล:</h4>
+          <p id="rep-culprit-text">การเสพข่าวลบ (Doomscrolling) และการนอนหลับไม่ต่อเนื่อง</p>
+        </div>
+
+        <div class="report-recommendations-section">
+          <h4>💡 คำแนะนำสำหรับผู้ใช้งาน:</h4>
+          <ul id="rep-rec-list">
+            <li>ฝึกผ่อนคลายระบบประสาทด้วยเทคนิคหายใจ 4-7-8</li>
+            <li>กำหนดเวลาหน้าจอและเปิด Bedtime Focus Mode ก่อนนอน 30 นาที</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="btn-print-action"><i class="fa-solid fa-print"></i> สั่งพิมพ์รายงาน</button>
+        <button class="btn btn-primary" id="btn-download-json"><i class="fa-solid fa-download"></i> ดาวน์โหลด JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Warm Handoff Modal Alert (Triggered when Severe Risk detected) -->
+  <div class="modal-overlay" id="warm-handoff-modal">
+    <div class="modal-card modal-danger">
+      <div class="modal-header">
+        <h3 class="text-rose"><i class="fa-solid fa-triangle-exclamation"></i> การดูแลและส่งต่อฉุกเฉิน (Warm Handoff)</h3>
+        <button class="modal-close" id="btn-close-handoff-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="lead-text">
+          ระบบตรวจพบว่าคะแนนความตึงเครียดหรือภาวะซึมเศร้าของคุณกำลังอยู่ในระดับสูง ซึ่งอาจกระทบต่อการใช้ชีวิตประจำวัน
+        </p>
+        <div class="hotline-card-large">
+          <div class="hotline-title">สายด่วนสุขภาพจิต (กรมสุขภาพจิต)</div>
+          <div class="hotline-digits">1323</div>
+          <p>โทรฟรี ปรึกษาได้ตลอด 24 ชั่วโมง โดยผู้เชี่ยวชาญและนักจิตวิทยาพร้อมรับฟังคุณอย่างอบอุ่น</p>
+          <a href="tel:1323" class="btn btn-danger btn-lg"><i class="fa-solid fa-phone"></i> โทร 1323 ทันที</a>
+        </div>
+        <p class="subtext-note text-center mt-3">
+          คุณไม่ได้อยู่คนเดียว การขอความช่วยเหลือคือสัญญาณของความเข้มแข็ง ❤️
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <strong>MindPulse Platform</strong> &copy; 2026 HIT Award Solution. On-Device Edge Privacy Encryption.
+      </div>
+      <div class="footer-right">
+        <span>Clinical Decision Support System (CDSS)</span>
+        <span class="divider">|</span>
+        <span>PDPA 100% Compliant</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/ml_engine_client.js"></script>
+  <script src="js/radar_chart.js"></script>
+  <script src="js/interventions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "Mind Heal JaI",
+    "slug": "mindhealjai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "mindhealjai",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mindhealjai.app",
+      "infoPlist": {
+        "NSHealthShareUsageDescription": "Mind Heal JaI uses health data to provide mental wellness insights.",
+        "CFBundleDisplayName": "Mind Heal JaI"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#07090e",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "package": "com.mindhealjai.app"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#07090e"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "appDescription": "Mind Heal JaI — Digital Biomarker Mental Health Companion",
+      "privacyNote": "All analysis runs securely. No personal data leaves your device."
+    }
+  }
+}

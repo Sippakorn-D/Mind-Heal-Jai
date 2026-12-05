@@ -1,0 +1,21 @@
+# Node / Expo
+node_modules/
+.expo/
+.expo-shared/
+dist/
+web-build/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment & OS files
+.env
+.env.local
+Thumbs.db
+desktop.ini
+.DS_Store
+
+ml_engine/models/mindpulse_rf_regressor.joblib
